@@ -54,6 +54,13 @@ input {
   padding: 1rem 0 0;
 }
 
+.key-hint {
+  width: min(36rem, calc(100% - 2rem));
+  margin: 0.4rem auto 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
 .mode {
   border: 1px solid var(--line);
   background: transparent;
@@ -165,7 +172,8 @@ body.is-tune-wide {
   overflow: hidden;
 }
 
-body.is-tune-wide .app > .modes {
+body.is-tune-wide .app > .modes,
+body.is-tune-wide .key-hint {
   display: none !important;
 }
 
@@ -676,6 +684,12 @@ select:focus-visible,
 input:focus-visible {
   outline: 2px solid var(--amber);
   outline-offset: 3px;
+}
+
+.is-key-target {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 6px rgba(240, 180, 41, 0.45);
 }
 
 .hint,

@@ -1,8 +1,9 @@
 import { PitchListener, micErrorMessage } from './audio.ts'
-import { handleIntonationSpace, showIntonation, stopIntonation } from './intonation.ts'
-import { handlePharyngealSpace, stopPharyngeal } from './pharyngeal.ts'
-import { handleTiltSpace, stopTilt } from './tilt.ts'
-import { handleVibratoSpace, stopVibrato } from './vibrato.ts'
+import { showIntonation, stopIntonation } from './intonation.ts'
+import { installKeyNav } from './key-nav.ts'
+import { stopPharyngeal } from './pharyngeal.ts'
+import { stopTilt } from './tilt.ts'
+import { stopVibrato } from './vibrato.ts'
 import { describeCents, formatNote } from './pitch.ts'
 import { gateMarkRatio, gateToRms, readSettings, subscribeSettings } from './settings.ts'
 import { stopSettingsPreview } from './settings-panel.ts'
@@ -46,29 +47,7 @@ testButton.addEventListener('click', () => {
   void runTest()
 })
 
-window.addEventListener('keydown', (event) => {
-  if (event.code !== 'Space' || event.repeat) return
-  if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return
-  event.preventDefault()
-  if (!pharyngeal.hidden) {
-    handlePharyngealSpace()
-    return
-  }
-  if (!intonation.hidden) {
-    handleIntonationSpace()
-    return
-  }
-  if (!vibrato.hidden) {
-    handleVibratoSpace()
-    return
-  }
-  if (!tilt.hidden) {
-    handleTiltSpace()
-    return
-  }
-  if (!settingsPanel.hidden) return
-  void toggleMic()
-})
+installKeyNav()
 
 for (const button of modeButtons) {
   button.addEventListener('click', () => {
